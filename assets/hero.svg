@@ -1,0 +1,100 @@
+<svg width="1000" height="400" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="gHot" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff5a1f" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gMagenta" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e11d90" stop-opacity="1"/>
+      <stop offset="1" stop-color="#e11d90" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2a3cff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#2a3cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gAcid" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d4ff3a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#d4ff3a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="75%">
+      <stop offset="0.45" stop-color="#050507" stop-opacity="0"/>
+      <stop offset="1" stop-color="#050507" stop-opacity="0.92"/>
+    </radialGradient>
+
+    <!-- liquid domain warp -->
+    <filter id="warp" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="3" seed="7" result="n">
+        <animate attributeName="baseFrequency" dur="22s" repeatCount="indefinite"
+                 values="0.006 0.011;0.010 0.006;0.004 0.014;0.006 0.011"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="190" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+
+    <!-- film grain, reseeded in discrete steps -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="1" stitchTiles="stitch" result="g">
+        <animate attributeName="seed" calcMode="discrete" dur="0.8s" repeatCount="indefinite"
+                 values="1;4;9;2;7;5;3;8"/>
+      </feTurbulence>
+      <feColorMatrix in="g" type="matrix"
+        values="0 0 0 0 1
+                0 0 0 0 1
+                0 0 0 0 1
+                0.9 0.9 0.9 0 -1.05"/>
+    </filter>
+
+    <!-- ordered halftone-ish scanlines -->
+    <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000" fill-opacity="0.22"/>
+    </pattern>
+
+    <clipPath id="frame"><rect width="1000" height="400" rx="6"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1000" height="400" fill="#07070a"/>
+
+    <!-- light blobs, warped -->
+    <g filter="url(#warp)">
+      <circle cx="260" cy="210" r="250" fill="url(#gHot)">
+        <animateTransform attributeName="transform" type="translate" dur="19s" repeatCount="indefinite"
+          values="0 0;180 -60;60 70;-70 20;0 0"/>
+      </circle>
+      <circle cx="720" cy="160" r="280" fill="url(#gMagenta)">
+        <animateTransform attributeName="transform" type="translate" dur="23s" repeatCount="indefinite"
+          values="0 0;-200 80;-60 -70;90 40;0 0"/>
+      </circle>
+      <circle cx="520" cy="330" r="260" fill="url(#gBlue)">
+        <animateTransform attributeName="transform" type="translate" dur="27s" repeatCount="indefinite"
+          values="0 0;-120 -90;140 -40;40 60;0 0"/>
+      </circle>
+      <circle cx="860" cy="330" r="110" fill="url(#gAcid)">
+        <animateTransform attributeName="transform" type="translate" dur="17s" repeatCount="indefinite"
+          values="0 0;-160 -50;-40 -120;0 0"/>
+      </circle>
+    </g>
+
+    <rect width="1000" height="400" fill="url(#lines)"/>
+    <rect width="1000" height="400" fill="url(#vignette)"/>
+
+    <!-- type -->
+    <text x="56" y="232" fill="#f4efe6"
+          font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif"
+          font-size="148" font-style="italic" letter-spacing="-5">vuong le</text>
+
+    <g font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#f4efe6" fill-opacity="0.78" letter-spacing="1.5">
+      <text x="60" y="278">making light behave</text>
+      <text x="60" y="300">noise · shaders · glass · metal · rust</text>
+    </g>
+
+    <g font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#f4efe6" fill-opacity="0.45" letter-spacing="1.5">
+      <text x="56" y="44">vec4 frag(vec2 uv)</text>
+      <text x="944" y="44" text-anchor="end">u_res 1000 x 400</text>
+      <text x="944" y="372" text-anchor="end">hanoi / 21.03N 105.85E</text>
+    </g>
+
+    <!-- grain on top -->
+    <rect width="1000" height="400" filter="url(#grain)" opacity="0.32"/>
+  </g>
+</svg>

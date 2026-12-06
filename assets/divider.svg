@@ -1,0 +1,20 @@
+<svg width="1000" height="40" viewBox="0 0 1000 40" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ff5a1f" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#ff5a1f"/>
+      <stop offset="0.55" stop-color="#e11d90"/>
+      <stop offset="0.85" stop-color="#2a3cff"/>
+      <stop offset="1" stop-color="#2a3cff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="wob" x="-5%" y="-300%" width="110%" height="700%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.12" numOctaves="2" seed="3" result="n">
+        <animate attributeName="baseFrequency" dur="9s" repeatCount="indefinite"
+                 values="0.012 0.12;0.02 0.2;0.012 0.12"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="0.6"/>
+    </filter>
+  </defs>
+  <rect x="0" y="19" width="1000" height="2" fill="url(#fade)" filter="url(#wob)"/>
+</svg>
